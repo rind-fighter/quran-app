@@ -7565,6 +7565,15 @@ html[lang="ur"] .name-card {
   }
 }
 
+/* ---------- Dashboard refinement pass ---------- */
+/* The Arabic name is the card's subject, so it runs from the index badge like
+   the Latin name below it, instead of being pushed to the far side of the
+   card while the name it belongs to hangs at the reading edge. */
+.surah-card-top {
+  justify-content: flex-start;
+  gap: 12px;
+}
+
 /* The look tiles drop their wrapper frame on wide screens, which would leave
    the badge with no edge to sit on; the wrapper returns as a card when it
    carries one. */

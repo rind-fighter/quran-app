@@ -234,7 +234,13 @@ export default function SurahHeader({
         )}
         <details className="reader-theme" ref={themeMenuRef}>
           <summary>
-            <span aria-hidden="true">◐</span> {t("theme.title")}
+            <img
+              className="reader-theme-icon"
+              src="/images/card-look.jpg"
+              alt=""
+              aria-hidden="true"
+            />
+            {t("theme.title")}
           </summary>
           <div className="reader-theme-menu">
             <div

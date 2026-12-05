@@ -763,6 +763,12 @@ export default function HomeDashboard({
           >
             <div className="look-sheet-head">
               <h3>
+                <img
+                  className="look-sheet-icon"
+                  src="/images/card-look.jpg"
+                  alt=""
+                  aria-hidden="true"
+                />
                 {picker === "theme"
                   ? t("theme.title")
                   : picker === "frame"

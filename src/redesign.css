@@ -2237,6 +2237,32 @@ button.dash-card:hover .dash-chevron {
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 32%, transparent);
 }
 
+/* The look sheets and the reader's appearance menu wear the same medallion as
+   the Look & Feel card they open from. */
+.look-sheet-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.look-sheet-icon,
+.reader-theme-icon {
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+.look-sheet-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.reader-theme-icon {
+  width: 20px;
+  height: 20px;
+}
+
 .tool-block h4 {
   margin: 18px 0 6px;
   color: var(--muted);
@@ -7476,8 +7502,10 @@ html[lang="ur"] .name-card {
   row-gap: 44px;
 }
 
+/* The heading's own margin collapses into this one, so the value has to clear
+   the badge's overhang and its ring on its own. */
 .dash-group-look .dash-badged {
-  margin-top: 34px;
+  margin-top: 46px;
 }
 
 /* The look tiles drop their wrapper frame on wide screens, which would leave

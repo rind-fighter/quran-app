@@ -1,0 +1,13 @@
+{
+  "name": "quran-push-server",
+  "private": true,
+  "type": "module",
+  "description": "Sends prayer-time Web Push messages so alerts arrive with the app closed",
+  "scripts": {
+    "start": "node index.mjs",
+    "test-push": "node send-test.mjs"
+  },
+  "dependencies": {
+    "web-push": "^3.6.7"
+  }
+}

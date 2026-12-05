@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0b0b0b" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quran — Read, Listen, Pray</title>
+    <link
+      rel="preload"
+      href="/fonts/amiri-quran-arabic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script>
+      // Apply the saved look before first paint to avoid a flash. These lists
+      // must stay in sync with src/useSettings.ts; a value missing here is
+      // painted with the default and then snaps to the saved one after mount.
+      try {
+        var root = document.documentElement;
+
+        var themes = ["sand", "dark", "ocean", "clay", "forest"];
+        // Retired palettes map onto the closest surviving one, as in useTheme().
+        var retiredThemes = {
+          light: "sand",
+          sepia: "sand",
+          rose: "sand",
+          midnight: "ocean",
+        };
+        var theme = localStorage.getItem("quran_theme") || "dark";
+        if (themes.indexOf(theme) === -1)
+          theme = retiredThemes[theme] || "dark";
+        root.dataset.theme = theme;
+
+        // The browser chrome should match the page it frames, not a fixed teal.
+        var themeColors = {
+          sand: "#f6efe3",
+          dark: "#0b0b0b",
+          ocean: "#04121a",
+          clay: "#170e0a",
+          forest: "#08130e",
+        };
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta && themeColors[theme])
+          themeMeta.setAttribute("content", themeColors[theme]);
+
+        var styles = [
+          "classic",
+          "comfort",
+          "focus",
+          "traditional",
+          "compact",
+          "spacious",
+        ];
+        var readingStyle = localStorage.getItem("quran_reading_style");
+        if (styles.indexOf(readingStyle) !== -1) {
+          root.dataset.readingStyle = readingStyle;
+        }
+
+        if (localStorage.getItem("quran_show_translation") === "off") {
+          root.dataset.translation = "off";
+        }
+
+        var borders = [
+          "classic",
+          "ornate",
+          "double",
+          "minimal",
+          "royal",
+          "inset",
+          "soft",
+          "goldline",
+          "insetline",
+          "halo",
+        ];
+        var border = localStorage.getItem("quran_border_style");
+        if (borders.indexOf(border) !== -1) root.dataset.border = border;
+
+        var backgrounds = [
+          "plain",
+          "paper",
+          "ornament",
+          "glow",
+          "aurora",
+          "starlight",
+          "mesh",
+          "grain",
+          "linen",
+          "mihrab",
+          "ripple",
+        ];
+        var background = localStorage.getItem("quran_background");
+        if (backgrounds.indexOf(background) !== -1)
+          root.dataset.background = background;
+
+        var size = Number(localStorage.getItem("quran_arabic_size"));
+        if (size >= 1.2 && size <= 3.4)
+          root.style.setProperty("--arabic-size", size + "rem");
+      } catch (e) {}
+
+      // The reader is right-to-left; only the interface language changes.
+      try {
+        var locale =
+          localStorage.getItem("quran_locale") === "ar" ? "ar" : "en";
+        document.documentElement.lang = locale;
+        document.documentElement.dir = "rtl";
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

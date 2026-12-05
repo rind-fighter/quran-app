@@ -1,0 +1,404 @@
+@font-face {
+  font-family: "Amiri Quran";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/amiri-quran-arabic.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1,
+    U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF,
+    U+FE70-FE74, U+FE76-FEFC;
+}
+
+/* Urdu translations get their own nastaliq face instead of borrowing the
+   Arabic reader font; the Arabic subset is all that is needed. */
+@font-face {
+  font-family: "Noto Nastaliq Urdu";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/noto-nastaliq-urdu-arabic.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1,
+    U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF,
+    U+FE70-FE74, U+FE76-FEFC;
+}
+
+/* Sand: the light palette. Warm parchment, bronze ink and no glare. */
+:root {
+  --bg: #f6efe3;
+  --surface: #fdf8ef;
+  --surface-2: #ece2d0;
+  --border: #ddcfb8;
+  --text: #2a2118;
+  --muted: #6f6353;
+  --accent: #8a5a2b;
+  --accent-soft: #f1e4d0;
+  --accent-text: #fffaf2;
+  --ayah-mark: #9a6428;
+  --danger: #b42318;
+  --highlight: #f7ecd9;
+  --arabic-size: 1.9rem;
+  /* Multiplier the presets can apply on top of the reader's own A+/A− size */
+  --arabic-scale: 1;
+
+  /* Reading display style (set by the Display control) */
+  --arabic-leading: 2.05;
+  --reading-width: 1000px;
+  --translation-display: block;
+  --translation-size: 0.95rem;
+  --translation-font: inherit;
+
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Display presets vary reading density and typography while keeping one
+   consistent outer page width. */
+:root[data-reading-style="compact"] {
+  --arabic-leading: 1.75;
+  --reading-width: 1000px;
+  --translation-size: 0.9rem;
+  /* A genuinely dense page also tightens the scripture itself. */
+  --arabic-scale: 0.92;
+}
+
+:root[data-reading-style="focus"] {
+  --arabic-leading: 2.2;
+  --reading-width: 1000px;
+  /* Focus strips the translation so only the scripture is left. */
+  --translation-display: none;
+}
+
+:root[data-reading-style="traditional"] {
+  --arabic-leading: 2.1;
+  --reading-width: 1000px;
+  --translation-size: 1rem;
+  --translation-font: "Times New Roman", serif;
+}
+
+:root[data-reading-style="comfort"] {
+  --arabic-leading: 2.35;
+  --reading-width: 1000px;
+  --translation-size: 1rem;
+  --translation-font: Georgia, "Iowan Old Style", "Times New Roman", serif;
+}
+
+:root[data-reading-style="spacious"] {
+  --arabic-leading: 2.55;
+  --reading-width: 1000px;
+  --translation-size: 1.05rem;
+  --translation-font: Georgia, serif;
+}
+
+/* Translation toggle: one source of truth for hiding translations */
+:root[data-translation="off"] {
+  --translation-display: none;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b0b0b;
+  --surface: #0f0f0f;
+  --surface-2: #1a1a1a;
+  --border: #262626;
+  --text: #ededed;
+  --muted: #919191;
+  --accent: #d7b45e;
+  --accent-soft: #241f13;
+  --accent-text: #141414;
+  --ayah-mark: #d7b45e;
+  --danger: #f97066;
+  --highlight: #2a2413;
+  color-scheme: dark;
+}
+
+/* Ocean: deep teal water with a pale aqua accent and gold rosettes */
+:root[data-theme="ocean"] {
+  --bg: #04121a;
+  --surface: #071c26;
+  --surface-2: #0d2a37;
+  --border: #17404f;
+  --text: #e6f2f5;
+  --muted: #8ba9b4;
+  --accent: #7fd0d9;
+  --accent-soft: #0c2530;
+  --accent-text: #04141a;
+  --ayah-mark: #e8c987;
+  --danger: #ff8a80;
+  --highlight: #0f2f3c;
+  color-scheme: dark;
+}
+
+/* Clay: warm copper on near-black, for a candle-lit evening read */
+:root[data-theme="clay"] {
+  --bg: #170e0a;
+  --surface: #20140e;
+  --surface-2: #2d1b13;
+  --border: #432a1e;
+  --text: #f4e8df;
+  --muted: #b39a89;
+  --accent: #e0a06b;
+  --accent-soft: #2a1a12;
+  --accent-text: #1a0f0a;
+  --ayah-mark: #f0b878;
+  --danger: #ff8f7a;
+  --highlight: #341f15;
+  color-scheme: dark;
+}
+
+/* Deep green with a warm gold accent */
+:root[data-theme="forest"] {
+  --bg: #08130e;
+  --surface: #0c1a13;
+  --surface-2: #12261b;
+  --border: #1e3a2a;
+  --text: #e6efe8;
+  --muted: #90a89a;
+  --accent: #d2b46a;
+  --accent-soft: #1d2a1a;
+  --accent-text: #0b140e;
+  /* Slightly brighter than the UI gold so the rosettes glow on deep green. */
+  --ayah-mark: #e2c47a;
+  --danger: #f08a80;
+  --highlight: #24351f;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Page backdrop (set by the Background control). Patterns mix theme tokens so
+   they stay subtle in every palette instead of fighting the chosen colours. */
+:root[data-background="paper"] body {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--text) 8%, transparent) 1px,
+    transparent 1.2px
+  );
+  background-size: 22px 22px;
+}
+
+:root[data-background="ornament"] body {
+  background-image: repeating-linear-gradient(
+      45deg,
+      color-mix(in srgb, var(--accent) 9%, transparent) 0 1px,
+      transparent 1px 26px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      color-mix(in srgb, var(--accent) 9%, transparent) 0 1px,
+      transparent 1px 26px
+    );
+}
+
+:root[data-background="glow"] body {
+  background-image: radial-gradient(
+    1100px 520px at 50% -8%,
+    color-mix(in srgb, var(--accent) 15%, transparent),
+    transparent 70%
+  );
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* The only animated backdrop: two accent veils drifting slowly over a low
+   text-toned pool. It is paused entirely for reduced-motion readers. */
+:root[data-background="aurora"] body {
+  background-image:
+    radial-gradient(
+      60% 45% at 18% 0%,
+      color-mix(in srgb, var(--accent) 24%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      55% 55% at 85% 15%,
+      color-mix(in srgb, var(--accent) 14%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      75% 60% at 45% 100%,
+      color-mix(in srgb, var(--text) 7%, transparent),
+      transparent 75%
+    );
+  background-size: 160% 160%, 150% 150%, 150% 150%;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  animation: aurora-drift 32s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-drift {
+  from {
+    background-position: 0% 0%, 100% 0%, 50% 100%;
+  }
+  to {
+    background-position: 30% 20%, 65% 35%, 35% 80%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-background="aurora"] body {
+    animation: none;
+  }
+}
+
+/* A quiet field of accent stars, denser than paper but far calmer than glow */
+:root[data-background="starlight"] body {
+  background-image:
+    radial-gradient(
+      circle at 14px 22px,
+      color-mix(in srgb, var(--accent) 65%, transparent) 0 1.1px,
+      transparent 1.6px
+    ),
+    radial-gradient(
+      circle at 96px 74px,
+      color-mix(in srgb, var(--text) 22%, transparent) 0 0.9px,
+      transparent 1.4px
+    ),
+    radial-gradient(
+      circle at 158px 38px,
+      color-mix(in srgb, var(--accent) 40%, transparent) 0 0.8px,
+      transparent 1.3px
+    );
+  background-size: 190px 150px, 190px 150px, 190px 150px;
+}
+
+/* Fine paper grain: two dot screens at different scales plus a top wash */
+:root[data-background="grain"] body {
+  background-image:
+    radial-gradient(
+      color-mix(in srgb, var(--text) 7%, transparent) 0.5px,
+      transparent 1.1px
+    ),
+    radial-gradient(
+      color-mix(in srgb, var(--accent) 8%, transparent) 0.5px,
+      transparent 1.1px
+    ),
+    radial-gradient(
+      120% 70% at 50% -10%,
+      color-mix(in srgb, var(--accent) 7%, transparent),
+      transparent 70%
+    );
+  background-size: 5px 5px, 7px 7px, auto;
+  background-position: 0 0, 2px 3px, 0 0;
+  background-repeat: repeat, repeat, no-repeat;
+}
+
+/* Woven linen: a quiet cross-hatch that reads as cloth, not as lines */
+:root[data-background="linen"] body {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--text) 3.5%, transparent) 0 1px,
+      transparent 1px 5px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--accent) 3%, transparent) 0 1px,
+      transparent 1px 5px
+    );
+}
+
+/* A single mihrab arch drawn behind the content, like a prayer niche */
+:root[data-background="mihrab"] body {
+  background-image:
+    radial-gradient(
+      ellipse 46% 58% at 50% 112%,
+      transparent 60%,
+      color-mix(in srgb, var(--accent) 14%, transparent) 60.5% 61.5%,
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 30% 40% at 50% 112%,
+      color-mix(in srgb, var(--accent) 7%, transparent) 0 62%,
+      transparent 63%
+    ),
+    radial-gradient(
+      120% 70% at 50% -10%,
+      color-mix(in srgb, var(--text) 4%, transparent),
+      transparent 70%
+    );
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Wide accent ripples spreading from the top corner */
+:root[data-background="ripple"] body {
+  background-image: repeating-radial-gradient(
+    circle at 108% -12%,
+    transparent 0 46px,
+    color-mix(in srgb, var(--accent) 7%, transparent) 46px 47px,
+    transparent 47px 92px
+  );
+  background-attachment: fixed;
+}
+
+/* Soft corner wash: warm accent top-left, cool text tone bottom-right */
+:root[data-background="mesh"] body {
+  background-image:
+    radial-gradient(
+      45% 40% at 8% 0%,
+      color-mix(in srgb, var(--accent) 18%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 45% at 100% 25%,
+      color-mix(in srgb, var(--accent) 10%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      60% 50% at 50% 110%,
+      color-mix(in srgb, var(--text) 6%, transparent),
+      transparent 75%
+    );
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Render-error fallback: independent of the app shell so it also shows when
+   a panel failed to mount. */
+.error-boundary {
+  max-width: 34rem;
+  margin: 12vh auto;
+  padding: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  text-align: center;
+}
+
+.error-boundary h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
+}
+
+.error-boundary p {
+  margin: 0 0 1.5rem;
+  line-height: 1.6;
+}
+
+/* Arabic UI: a Naskh-capable stack reads better for labels and controls */
+:root[lang="ar"] body {
+  font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Traditional Arabic",
+    system-ui, sans-serif;
+}

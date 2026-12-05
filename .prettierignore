@@ -1,0 +1,9 @@
+node_modules
+dist
+.screens
+src/data
+server/node_modules
+server/data
+*.pdf
+*.docx
+package-lock.json

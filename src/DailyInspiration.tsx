@@ -27,19 +27,8 @@ export default function DailyInspiration({ surahs, onOpenSurah }: Props) {
       <h3 className="dash-inspiration-title">{t("dash.inspiration")}</h3>
       <div className="dash-inspiration-grid">
         <article className="dash-card dash-hadith">
-          <span className="dash-inspiration-badge" aria-hidden="true">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="1.5"
-            >
-              <path d="M5 4.5h9.5A2.5 2.5 0 0 1 17 7v12H7.5A2.5 2.5 0 0 1 5 16.5Z" />
-              <path d="M17 7h1.5A1.5 1.5 0 0 1 20 8.5v9.9" />
-              <path d="m10.2 8 .7 1.7 1.7.7-1.7.7-.7 1.7-.8-1.7-1.6-.7 1.6-.7Z" />
-            </svg>
+          <span className="dash-inspiration-badge">
+            <img src="/images/daily-hadith.jpg" alt="" aria-hidden="true" />
           </span>
           <span className="dash-inspiration-kicker">
             {t("dash.hadithOfDay")}

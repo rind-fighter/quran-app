@@ -641,7 +641,9 @@ export default function HomeDashboard({
             })}
           </div>
         ) : (
-          <p className="dash-recent-empty">{t("dash.recentEmpty")}</p>
+          <p className="dash-recent-empty" dir="auto">
+            {t("dash.recentEmpty")}
+          </p>
         )}
       </div>
 

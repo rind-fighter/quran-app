@@ -125,6 +125,7 @@ export default function SurahLibrary({
                 onChange={(e) => setFilter(e.target.value)}
                 placeholder={t("sidebar.filter")}
                 aria-label={t("sidebar.filterAria")}
+                dir={locale === "en" ? "ltr" : "rtl"}
               />
             </div>
             <button

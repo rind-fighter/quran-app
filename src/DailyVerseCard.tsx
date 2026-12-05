@@ -115,18 +115,8 @@ export default function DailyVerseCard({ surahs, onOpenSurah }: Props) {
 
   return (
     <article className="dash-card dash-verse">
-      <span className="dash-inspiration-badge" aria-hidden="true">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        >
-          <path d="M12 7.5c1.6-1.4 3.7-2.2 6-2.2V17c-2.3 0-4.4.8-6 2.2-1.6-1.4-3.7-2.2-6-2.2V5.3c2.3 0 4.4.8 6 2.2Z" />
-          <path d="M12 7.5V19" />
-        </svg>
+      <span className="dash-inspiration-badge">
+        <img src="/images/daily-ayah.jpg" alt="" aria-hidden="true" />
       </span>
       <span className="dash-inspiration-kicker">{t("dash.verseOfDay")}</span>
       <span className="dash-inspiration-label">{t("dash.verseLabel")}</span>

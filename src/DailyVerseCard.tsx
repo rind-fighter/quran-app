@@ -150,7 +150,9 @@ export default function DailyVerseCard({ surahs, onOpenSurah }: Props) {
             title={t("ayah.copyTitle")}
           >
             <span aria-hidden="true">{copied ? "✓" : "⧉"}</span>
-            {copied ? t("dash.copied") : t("dash.copyVerse")}
+            <span className="dash-verse-action-label">
+              {copied ? t("dash.copied") : t("dash.copyVerse")}
+            </span>
           </button>
           <button
             type="button"
@@ -160,7 +162,9 @@ export default function DailyVerseCard({ surahs, onOpenSurah }: Props) {
             title={t("ayah.shareTitle")}
           >
             <span aria-hidden="true">↗</span>
-            {t("dash.shareVerse")}
+            <span className="dash-verse-action-label">
+              {t("dash.shareVerse")}
+            </span>
           </button>
           <button
             type="button"
@@ -173,11 +177,13 @@ export default function DailyVerseCard({ surahs, onOpenSurah }: Props) {
             <span aria-hidden="true">
               {imageState === "working" ? "…" : "▧"}
             </span>
-            {imageState === "working"
-              ? t("dash.imageWorking")
-              : imageState === "saved"
-                ? t("dash.imageSaved")
-                : t("dash.shareImage")}
+            <span className="dash-verse-action-label">
+              {imageState === "working"
+                ? t("dash.imageWorking")
+                : imageState === "saved"
+                  ? t("dash.imageSaved")
+                  : t("dash.shareImage")}
+            </span>
           </button>
           <button
             type="button"

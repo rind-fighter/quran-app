@@ -897,10 +897,7 @@ export default function HomeDashboard({
           >
             <span className="dash-label dash-label-icon">
               <span className="dash-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                  <circle cx="12" cy="12" r="8.5" />
-                  <path d="m15.5 8.5-2.3 5-5 2.3 2.3-5Z" />
-                </svg>
+                <img src="/images/tool-qibla.jpg" alt="" />
               </span>
               {t("dash.qibla")}
             </span>
@@ -919,14 +916,7 @@ export default function HomeDashboard({
           >
             <span className="dash-label dash-label-icon">
               <span className="dash-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                  <path d="M5 9a7.5 7.5 0 0 1 14 0" />
-                  <circle cx="5" cy="9" r="1.3" />
-                  <circle cx="8" cy="15" r="1.3" />
-                  <circle cx="12" cy="17.5" r="1.3" />
-                  <circle cx="16" cy="15" r="1.3" />
-                  <circle cx="19" cy="9" r="1.3" />
-                </svg>
+                <img src="/images/tool-tasbih.jpg" alt="" />
               </span>
               {t("dash.tasbih")}
             </span>
@@ -945,9 +935,7 @@ export default function HomeDashboard({
           >
             <span className="dash-label dash-label-icon">
               <span className="dash-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                  <path d="m12 4 1.9 5.4L19.5 11l-5.6 1.6L12 18l-1.9-5.4L4.5 11l5.6-1.6Z" />
-                </svg>
+                <img src="/images/tool-names.jpg" alt="" />
               </span>
               {t("dash.names")}
             </span>

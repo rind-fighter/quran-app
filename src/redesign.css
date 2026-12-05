@@ -7509,6 +7509,60 @@ html[lang="ur"] .name-card {
   margin-top: 46px;
 }
 
+/* ---------- Tablet density ---------- */
+/* The empty prayer card is a column whose message and link stack in the
+   reading column, leaving the wide half empty. Above phone width the label
+   stays on its own line and the message shares the next one with its pill,
+   which sits on the trailing edge instead of under the text. */
+@media (min-width: 721px) {
+  .dash-prayer:not(:has(.dash-prayer-list)):has(.dash-action) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    column-gap: 20px;
+    row-gap: 6px;
+    /* Two short lines do not need the full card height the timetable uses. */
+    min-height: 0;
+  }
+
+  .dash-prayer:not(:has(.dash-prayer-list)):has(.dash-action) .dash-label {
+    flex: 0 0 100%;
+  }
+
+  .dash-prayer:not(:has(.dash-prayer-list)):has(.dash-action) .dash-main {
+    flex: 1 1 auto;
+    margin: 0;
+  }
+
+  .dash-prayer:not(:has(.dash-prayer-list)):has(.dash-action) .dash-action {
+    flex: none;
+    margin: 0;
+  }
+}
+
+/* Two columns here leave the third shortcut stranded in half a row: give it
+   the full width as a wide row, and use three columns once they fit. */
+@media (min-width: 641px) and (max-width: 900px) {
+  .dash-group-tools .dash-card:last-child {
+    grid-column: 1 / -1;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "label main chevron";
+    align-items: center;
+    column-gap: 16px;
+  }
+
+  .dash-group-tools .dash-card:last-child .dash-main {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .dash-group-tools .dash-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* The look tiles drop their wrapper frame on wide screens, which would leave
    the badge with no edge to sit on; the wrapper returns as a card when it
    carries one. */

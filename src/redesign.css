@@ -7300,7 +7300,9 @@ html[lang="ur"] .name-card {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
   gap: 48px 18px;
-  margin-top: 42px;
+  /* Enough for the badge's overhang and ring under the centred title, which
+     carries no margin of its own to add to this one. */
+  margin-top: 46px;
 }
 
 .dash-group-inspiration .dash-card {
@@ -7435,7 +7437,6 @@ html[lang="ur"] .name-card {
   .dash-group-inspiration .dash-inspiration-grid {
     grid-template-columns: 1fr;
     gap: 46px;
-    margin-top: 34px;
   }
 }
 

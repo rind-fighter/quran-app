@@ -5,6 +5,40 @@ Islamic Network CDN, shows prayer times from AlAdhan, and can alert you at each
 prayer time. The video creator turns selected surahs into customizable HD
 recitation videos.
 
+## Stack and local setup
+
+React 19 and TypeScript on Vite, with plain CSS and theme tokens rather than a
+UI framework. Tests run on Vitest with Testing Library, linting on oxlint,
+formatting on Prettier. There is no backend of its own: Quran text comes from
+AlQuran Cloud, recitation audio from the Islamic Network CDN, prayer times from
+AlAdhan, and the only local service is the optional Web Push server in
+`server/`.
+
+Requirements: **Node 22.22 or newer** (`.nvmrc` pins the version — the test
+stack's jsdom dependency needs it) and npm.
+
+```bash
+npm ci                               # install exact dependency versions
+npm run cert                         # self-signed cert, needed for the service worker
+npm run dev                          # then open https://localhost:5173
+```
+
+`npm run dev` without a certificate still works over http, but service-worker
+features (installability, background prayer checks, push) need the HTTPS setup
+described under [HTTPS](#https). All other scripts are listed under [Run](#run).
+
+Where things live:
+
+| Path | Contents |
+| --- | --- |
+| `src/` | App shell, dashboard, reader, video creator, hooks and settings |
+| `src/locales/` | Interface strings for English, Arabic and Urdu |
+| `src/data/` | Bundled duas and Urdu name meanings |
+| `public/` | Icons, fonts, images, manifest and the service worker |
+| `scripts/` | Data build and certificate scripts |
+| `server/` | Optional Web Push service, with its own README |
+| `.github/workflows/` | CI: lint, typecheck, tests, build on Node 22 |
+
 ## Quran videos
 
 Open **Video** in the top bar, choose one or more surahs, then set the reciter,
@@ -57,8 +91,8 @@ npm test             # vitest (app and push-server units)
 ```
 
 CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and the build on
-Node 20. The app, tests and push server all require Node 20 or newer; `.nvmrc`
-pins the branch default.
+Node 22, and syntax-checks the push server. The app, tests and push server all
+require Node 22.22 or newer; `.nvmrc` pins the branch default.
 
 ## Links
 

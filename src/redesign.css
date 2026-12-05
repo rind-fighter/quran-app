@@ -7574,6 +7574,57 @@ html[lang="ur"] .name-card {
   gap: 12px;
 }
 
+/* ---------- Look previews ---------- */
+/* The backdrop and frame strips were patterns or borders on their own, with no
+   page to read them against. On the wide tiles each one now holds a small page
+   with ruled lines, so the strip shows what the choice does to a page instead
+   of an empty bar. The palette tile already carries its own page. */
+@media (min-width: 641px) {
+  .look-swatch-bg,
+  .look-swatch-frame {
+    position: relative;
+  }
+
+  .look-swatch-bg::after,
+  .look-swatch-frame::after {
+    content: "";
+    position: absolute;
+    inset: 5px 20px;
+    border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
+    border-radius: 5px;
+    background-color: var(--surface);
+    background-image: repeating-linear-gradient(
+      180deg,
+      transparent 0 5px,
+      color-mix(in srgb, var(--text) 18%, transparent) 5px 6px
+    );
+    background-repeat: no-repeat;
+    background-position: 12px 9px;
+    background-size: calc(100% - 24px) calc(100% - 18px);
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.22);
+    pointer-events: none;
+  }
+
+  /* The frame sample's own hint line reads as the page's last line. */
+  .look-swatch-frame::before {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* The palette page gets the same ruled paper, with the accent rule kept as
+     its last line so the three strips describe the same page. */
+  .look-swatch-palette > .look-palette-page {
+    background-image: repeating-linear-gradient(
+      180deg,
+      transparent 0 5px,
+      color-mix(in srgb, var(--text) 18%, transparent) 5px 6px
+    );
+    background-repeat: no-repeat;
+    background-position: 6px 5px;
+    background-size: calc(100% - 12px) calc(100% - 20px);
+  }
+}
+
 /* The look tiles drop their wrapper frame on wide screens, which would leave
    the badge with no edge to sit on; the wrapper returns as a card when it
    carries one. */

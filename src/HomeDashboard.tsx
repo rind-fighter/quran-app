@@ -333,7 +333,7 @@ export default function HomeDashboard({
         )}
       </div>
 
-      <div className="dash-group">
+      <div className="dash-group dash-group-today">
         <h3 className="dash-group-title">{t("dash.groupToday")}</h3>
         <div className="dash-grid">
           <button
@@ -401,7 +401,7 @@ export default function HomeDashboard({
           </button>
 
           <button
-            className="dash-card dash-prayer"
+            className="dash-card dash-prayer dash-badged"
             aria-label={
               prayer.status === "ready" && next
                 ? `${t("dash.nextPrayer")}: ${prayerLabel(next.prayer.name, t)} ${next.prayer.time}`
@@ -409,6 +409,9 @@ export default function HomeDashboard({
             }
             onClick={() => onOpenPanel("prayer")}
           >
+            <span className="dash-card-badge" aria-hidden="true">
+              <img src="/images/card-prayer.jpg" alt="" />
+            </span>
             <span className="dash-label">{t("dash.nextPrayer")}</span>
 
             {prayer.status === "ready" && next ? (
@@ -499,7 +502,10 @@ export default function HomeDashboard({
             )}
           </button>
 
-          <div className="dash-card dash-library">
+          <div className="dash-card dash-library dash-badged">
+            <span className="dash-card-badge" aria-hidden="true">
+              <img src="/images/card-library.jpg" alt="" />
+            </span>
             <span className="dash-label">{t("dash.library")}</span>
             <span className="dash-stats">
               <span className="dash-stat">
@@ -520,7 +526,10 @@ export default function HomeDashboard({
             </button>
           </div>
 
-          <div className="dash-card dash-today">
+          <div className="dash-card dash-today dash-badged">
+            <span className="dash-card-badge" aria-hidden="true">
+              <img src="/images/card-today.jpg" alt="" />
+            </span>
             <span className="dash-label">{t("dash.goal")}</span>
             {dailyGoal > 0 ? (
               <span
@@ -649,7 +658,10 @@ export default function HomeDashboard({
 
       <div className="dash-group dash-group-look">
         <h3 className="dash-group-title">{t("dash.groupLook")}</h3>
-        <div className="dash-card dash-look">
+        <div className="dash-card dash-look dash-badged">
+          <span className="dash-card-badge" aria-hidden="true">
+            <img src="/images/card-look.jpg" alt="" />
+          </span>
           <button
             type="button"
             className="look-row"

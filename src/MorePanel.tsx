@@ -241,7 +241,15 @@ export default function MorePanel({
       </div>
 
             <section className="tool-block theme-block">
-        <h3>{t("theme.title")}</h3>
+        <h3>
+          <img
+            className="tool-block-icon"
+            src="/images/card-look.jpg"
+            alt=""
+            aria-hidden="true"
+          />
+          {t("theme.title")}
+        </h3>
         <p className="muted small">{t("theme.hint")}</p>
         <div className="theme-mode" role="group" aria-label={t("theme.mode")}>
           <button
@@ -286,7 +294,15 @@ export default function MorePanel({
       </section>
 
       <section className="tool-block">
-        <h3>{t("tools.qibla")}</h3>
+        <h3>
+          <img
+            className="tool-block-icon"
+            src="/images/tool-qibla.jpg"
+            alt=""
+            aria-hidden="true"
+          />
+          {t("tools.qibla")}
+        </h3>
         <p className="muted small">{t("tools.qiblaHint")}</p>
 
         <div className="qibla-stage">
@@ -353,7 +369,15 @@ export default function MorePanel({
       </section>
 
       <section className="tool-block">
-        <h3>{t("tools.tasbih")}</h3>
+        <h3>
+          <img
+            className="tool-block-icon"
+            src="/images/tool-tasbih.jpg"
+            alt=""
+            aria-hidden="true"
+          />
+          {t("tools.tasbih")}
+        </h3>
         <p className="muted small">{t("tools.tasbihHint")}</p>
 
         <div
@@ -422,7 +446,15 @@ export default function MorePanel({
       </section>
 
       <section className="tool-block names-block">
-        <h3>{t("names.title")}</h3>
+        <h3>
+          <img
+            className="tool-block-icon"
+            src="/images/tool-names.jpg"
+            alt=""
+            aria-hidden="true"
+          />
+          {t("names.title")}
+        </h3>
         <p className="muted small">{t("names.intro")}</p>
 
         <input

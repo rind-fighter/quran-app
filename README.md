@@ -164,3 +164,9 @@ While a device holds a push subscription, the in-app banner, chime and periodic
 check are paused on that device so a prayer never announces itself twice; turning
 push off resumes them. The prayer panel lists every registered device and can
 remove one.
+
+## License
+
+[MIT](LICENSE) — use it, change it and share it, keeping the copyright notice.
+Quran text, translations and recitation audio stay under the terms of the
+services named above; check those before redistributing them.

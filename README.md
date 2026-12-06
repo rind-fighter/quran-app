@@ -5,6 +5,12 @@ Islamic Network CDN, shows prayer times from AlAdhan, and can alert you at each
 prayer time. The video creator turns selected surahs into customizable HD
 recitation videos.
 
+## Screenshots
+
+| Dashboard | Reader |
+| --- | --- |
+| ![Dashboard with the greeting, start-reading card, reading goal and prayer status](public/screenshot-home.png) | ![Reader page for Al-Baqara with the Arabic text and its translations](public/screenshot-reader.png) |
+
 ## Stack and local setup
 
 React 19 and TypeScript on Vite, with plain CSS and theme tokens rather than a

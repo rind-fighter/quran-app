@@ -19,7 +19,17 @@ const IMMEDIATE_CHECK_KEY = "immediate-check-timestamp";
 
 /** App shell cache: only same-origin GETs; API and audio stay network-only. */
 const SHELL_CACHE = "quran-shell-v1";
-const SHELL_FILES = ["/", "/index.html", "/manifest.webmanifest", "/icon-192.png"];
+/**
+ * GitHub Pages serves a project site from /<repo>/, so every shell path is
+ * relative to wherever this worker sits rather than to the origin root.
+ */
+const BASE = new URL("./", self.location.href).pathname;
+const SHELL_FILES = [
+  BASE,
+  BASE + "index.html",
+  BASE + "manifest.webmanifest",
+  BASE + "icon-192.png",
+];
 
 /** Scripture and prayer data fetched from the public APIs. */
 const DATA_CACHE = "quran-data-v1";
@@ -272,8 +282,8 @@ async function checkPrayers() {
       {
         body: ALERT_BODY[locale],
         tag: key,
-        icon: "/icon-192.png",
-        badge: "/icon-192.png",
+        icon: BASE + "icon-192.png",
+        badge: BASE + "icon-192.png",
         data: { prayer: name, time },
       }
     );
@@ -316,7 +326,7 @@ self.addEventListener("activate", (event) => {
       try {
         const shell = await caches.open(SHELL_CACHE);
         const stale = (await shell.keys()).filter((request) =>
-          new URL(request.url).pathname.startsWith("/assets/")
+          new URL(request.url).pathname.startsWith(BASE + "assets/")
         );
         await Promise.all(stale.map((request) => shell.delete(request)));
       } catch {
@@ -354,14 +364,14 @@ self.addEventListener("fetch", (event) => {
             const copy = response.clone();
             caches
               .open(SHELL_CACHE)
-              .then((cache) => cache.put("/index.html", copy))
+              .then((cache) => cache.put(BASE + "index.html", copy))
               .catch(() => undefined);
           }
           return response;
         })
         .catch(async () => {
-          const cached = await caches.match("/index.html");
-          return cached || (await caches.match("/")) || Response.error();
+          const cached = await caches.match(BASE + "index.html");
+          return cached || (await caches.match(BASE)) || Response.error();
         })
     );
     return;
@@ -427,8 +437,8 @@ self.addEventListener("push", (event) => {
     self.registration.showNotification(title, {
       body: payload.body || "It's time for prayer.",
       tag: payload.tag || title,
-      icon: "/icon-192.png",
-      badge: "/icon-192.png",
+      icon: BASE + "icon-192.png",
+      badge: BASE + "icon-192.png",
       data: payload,
     })
   );
@@ -452,7 +462,7 @@ self.addEventListener("notificationclick", (event) => {
       }
 
       if (self.clients.openWindow) {
-        await self.clients.openWindow("/");
+        await self.clients.openWindow(BASE);
       }
     })()
   );

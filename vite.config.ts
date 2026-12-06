@@ -93,6 +93,9 @@ function lanGuidance(): Plugin {
 
 export default defineConfig({
   plugins: [react(), lanGuidance()],
+  // A GitHub Pages project site is served from /<repo>/, so the deployment
+  // build passes that prefix; every other build stays at the origin root.
+  base: process.env.PAGES_BASE || "/",
   // One fixed address only: the PWA and its service worker are registered per
   // origin, so the app must not drift to another port or host name.
   server: {

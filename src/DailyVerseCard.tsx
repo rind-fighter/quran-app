@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { assetUrl } from "./assetUrl";
 import { formatDigits } from "./formatDigits";
 import { useLocale } from "./i18n";
 import type { SurahMeta } from "./quranApi";
@@ -116,7 +117,7 @@ export default function DailyVerseCard({ surahs, onOpenSurah }: Props) {
   return (
     <article className="dash-card dash-verse">
       <span className="dash-inspiration-badge">
-        <img src="/images/daily-ayah.jpg" alt="" aria-hidden="true" />
+        <img src={assetUrl("images/daily-ayah.jpg")} alt="" aria-hidden="true" />
       </span>
       <span className="dash-inspiration-kicker">{t("dash.verseOfDay")}</span>
       <span className="dash-inspiration-label">{t("dash.verseLabel")}</span>

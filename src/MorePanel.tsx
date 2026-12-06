@@ -5,6 +5,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
+import { assetUrl } from "./assetUrl";
 import { NAME_MEANINGS_UR } from "./data/nameMeanings.ur";
 import { normalizeSearchText } from "./duas";
 import { formatDigits } from "./formatDigits";
@@ -244,7 +245,7 @@ export default function MorePanel({
         <h3>
           <img
             className="tool-block-icon"
-            src="/images/card-look.jpg"
+            src={assetUrl("images/card-look.jpg")}
             alt=""
             aria-hidden="true"
           />
@@ -297,7 +298,7 @@ export default function MorePanel({
         <h3>
           <img
             className="tool-block-icon"
-            src="/images/tool-qibla.jpg"
+            src={assetUrl("images/tool-qibla.jpg")}
             alt=""
             aria-hidden="true"
           />
@@ -372,7 +373,7 @@ export default function MorePanel({
         <h3>
           <img
             className="tool-block-icon"
-            src="/images/tool-tasbih.jpg"
+            src={assetUrl("images/tool-tasbih.jpg")}
             alt=""
             aria-hidden="true"
           />
@@ -449,7 +450,7 @@ export default function MorePanel({
         <h3>
           <img
             className="tool-block-icon"
-            src="/images/tool-names.jpg"
+            src={assetUrl("images/tool-names.jpg")}
             alt=""
             aria-hidden="true"
           />

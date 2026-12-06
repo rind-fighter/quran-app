@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { assetUrl } from "./assetUrl";
 import { formatDigits } from "./formatDigits";
 import { prayerLabel, useLocale, type MessageKey } from "./i18n";
 import {
@@ -410,7 +411,7 @@ export default function HomeDashboard({
             onClick={() => onOpenPanel("prayer")}
           >
             <span className="dash-card-badge" aria-hidden="true">
-              <img src="/images/card-prayer.jpg" alt="" />
+              <img src={assetUrl("images/card-prayer.jpg")} alt="" />
             </span>
             <span className="dash-label">{t("dash.nextPrayer")}</span>
 
@@ -504,7 +505,7 @@ export default function HomeDashboard({
 
           <div className="dash-card dash-library dash-badged">
             <span className="dash-card-badge" aria-hidden="true">
-              <img src="/images/card-library.jpg" alt="" />
+              <img src={assetUrl("images/card-library.jpg")} alt="" />
             </span>
             <span className="dash-label">{t("dash.library")}</span>
             <span className="dash-stats">
@@ -528,7 +529,7 @@ export default function HomeDashboard({
 
           <div className="dash-card dash-today dash-badged">
             <span className="dash-card-badge" aria-hidden="true">
-              <img src="/images/card-today.jpg" alt="" />
+              <img src={assetUrl("images/card-today.jpg")} alt="" />
             </span>
             <span className="dash-label">{t("dash.goal")}</span>
             {dailyGoal > 0 ? (
@@ -660,7 +661,7 @@ export default function HomeDashboard({
         <h3 className="dash-group-title">{t("dash.groupLook")}</h3>
         <div className="dash-card dash-look dash-badged">
           <span className="dash-card-badge" aria-hidden="true">
-            <img src="/images/card-look.jpg" alt="" />
+            <img src={assetUrl("images/card-look.jpg")} alt="" />
           </span>
           <button
             type="button"
@@ -765,7 +766,7 @@ export default function HomeDashboard({
               <h3>
                 <img
                   className="look-sheet-icon"
-                  src="/images/card-look.jpg"
+                  src={assetUrl("images/card-look.jpg")}
                   alt=""
                   aria-hidden="true"
                 />
@@ -915,7 +916,7 @@ export default function HomeDashboard({
           >
             <span className="dash-label dash-label-icon">
               <span className="dash-icon" aria-hidden="true">
-                <img src="/images/tool-qibla.jpg" alt="" />
+                <img src={assetUrl("images/tool-qibla.jpg")} alt="" />
               </span>
               {t("dash.qibla")}
             </span>
@@ -934,7 +935,7 @@ export default function HomeDashboard({
           >
             <span className="dash-label dash-label-icon">
               <span className="dash-icon" aria-hidden="true">
-                <img src="/images/tool-tasbih.jpg" alt="" />
+                <img src={assetUrl("images/tool-tasbih.jpg")} alt="" />
               </span>
               {t("dash.tasbih")}
             </span>
@@ -953,7 +954,7 @@ export default function HomeDashboard({
           >
             <span className="dash-label dash-label-icon">
               <span className="dash-icon" aria-hidden="true">
-                <img src="/images/tool-names.jpg" alt="" />
+                <img src={assetUrl("images/tool-names.jpg")} alt="" />
               </span>
               {t("dash.names")}
             </span>

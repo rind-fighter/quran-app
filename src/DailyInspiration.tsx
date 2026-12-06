@@ -1,3 +1,4 @@
+import { assetUrl } from "./assetUrl";
 import { dailyHadith } from "./dailyHadith";
 import DailyVerseCard from "./DailyVerseCard";
 import { useLocale } from "./i18n";
@@ -28,7 +29,7 @@ export default function DailyInspiration({ surahs, onOpenSurah }: Props) {
       <div className="dash-inspiration-grid">
         <article className="dash-card dash-hadith">
           <span className="dash-inspiration-badge">
-            <img src="/images/daily-hadith.jpg" alt="" aria-hidden="true" />
+            <img src={assetUrl("images/daily-hadith.jpg")} alt="" aria-hidden="true" />
           </span>
           <span className="dash-inspiration-kicker">
             {t("dash.hadithOfDay")}

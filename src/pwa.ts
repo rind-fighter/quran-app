@@ -110,8 +110,10 @@ export async function registerServiceWorker(): Promise<ServiceWorkerRegistration
   if (!isServiceWorkerSupported()) return null;
 
   try {
-    const registration = await navigator.serviceWorker.register("/sw.js", {
-      scope: "/",
+    // BASE_URL keeps the worker (and its scope) inside the deployed sub-path.
+    const base = import.meta.env.BASE_URL;
+    const registration = await navigator.serviceWorker.register(base + "sw.js", {
+      scope: base,
     });
 
     // A waiting worker only matters when this page is already controlled;

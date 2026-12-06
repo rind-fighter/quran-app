@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { assetUrl } from "./assetUrl";
 import { SURAH_NAMES_UR } from "./data/surahNames.ur";
 import { formatDigits } from "./formatDigits";
 import { useLocale } from "./i18n";
@@ -236,7 +237,7 @@ export default function SurahHeader({
           <summary>
             <img
               className="reader-theme-icon"
-              src="/images/card-look.jpg"
+              src={assetUrl("images/card-look.jpg")}
               alt=""
               aria-hidden="true"
             />

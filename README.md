@@ -165,6 +165,20 @@ check are paused on that device so a prayer never announces itself twice; turnin
 push off resumes them. The prayer panel lists every registered device and can
 remove one.
 
+## Deployment
+
+Every push to `master` publishes the app to GitHub Pages at
+<https://rind-fighter.github.io/quran-app/> once the CI check passes. The
+deploy job rebuilds with the repository prefix (`PAGES_BASE`) because a project
+site lives under `/quran-app/`; asset URLs go through `import.meta.env.BASE_URL`
+so the same code works at a domain root.
+
+Two features still need the local server, since Pages only serves static files:
+recording in the video creator (it depends on the dev server's `/audio` proxy for
+cross-origin audio) and Web Push (it calls the `/api` push server). Reading,
+recitation playback, prayer times and the offline text download all work from the
+deployed site.
+
 ## License
 
 [MIT](LICENSE) — use it, change it and share it, keeping the copyright notice.
